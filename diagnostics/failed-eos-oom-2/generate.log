@@ -1,0 +1,15 @@
+ Container hw-transfers-kafka-1-1 Running 
+ Container hw-transfers-controller-1 Running 
+ Container hw-transfers-kafka-3-1 Running 
+ Container hw-transfers-kafka-2-1 Running 
+ Container hw-transfers-tools-run-dbdd411f32b9 Creating 
+ Container hw-transfers-tools-run-dbdd411f32b9 Created 
+→ Проверяю топик transfers
+  Topic: transfers	TopicId: yBM1vpbHTmOrkQ44Dm1s_Q	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+→ Отправляю набор со скоростью не выше 50 записей/с (около 179 с)
+[2026-12-19 20:54:39,202] WARN Couldn't resolve server kafka-1:9092 from bootstrap.servers as DNS resolution failed for kafka-1 (org.apache.kafka.clients.ClientUtils)
+  отправлено 1000 из 8949
+[2026-12-19 20:55:16,625] WARN [Producer clientId=console-producer] Connection to node 2 (kafka-2/172.20.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-19 20:55:16,741] WARN [Producer clientId=console-producer] Connection to node 2 (kafka-2/172.20.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-19 20:55:16,950] WARN [Producer clientId=console-producer] Connection to node -2 (kafka-3/172.20.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-19 20:55:16,955] WARN [Producer clientId=console-producer] Bootstrap broker kafka-3:9092 (id: -2 rack: null isFenced: false) disconnected (org.apache.kafka.clients.NetworkClient)

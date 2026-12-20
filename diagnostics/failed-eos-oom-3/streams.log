@@ -1,0 +1,263 @@
+streams-2  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-2  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | Топология:
+streams-2  | Topologies:
+streams-2  |    Sub-topology: 0
+streams-2  |     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  |       --> KSTREAM-PROCESSOR-0000000001
+streams-2  |     Processor: KSTREAM-PROCESSOR-0000000001 (stores: [seen-transfers])
+streams-2  |       --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000002
+streams-2  |       <-- KSTREAM-SOURCE-0000000000
+streams-2  |     Processor: KSTREAM-FILTER-0000000005 (stores: [])
+streams-2  |       --> KSTREAM-FLATMAP-0000000006
+streams-2  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-2  |     Processor: KSTREAM-FLATMAP-0000000006 (stores: [])
+streams-2  |       --> account-balances-repartition-filter, KSTREAM-SINK-0000000007
+streams-2  |       <-- KSTREAM-FILTER-0000000005
+streams-2  |     Processor: KSTREAM-FILTER-0000000002 (stores: [])
+streams-2  |       --> KSTREAM-MAPVALUES-0000000003
+streams-2  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-2  |     Processor: KSTREAM-MAPVALUES-0000000003 (stores: [])
+streams-2  |       --> KSTREAM-SINK-0000000004
+streams-2  |       <-- KSTREAM-FILTER-0000000002
+streams-2  |     Processor: account-balances-repartition-filter (stores: [])
+streams-2  |       --> account-balances-repartition-sink
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Топология:
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  |       --> KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-PROCESSOR-0000000001 (stores: [seen-transfers])
+streams-1  |       --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000002
+streams-2  |       <-- KSTREAM-FLATMAP-0000000006
+streams-2  |     Sink: KSTREAM-SINK-0000000004 (topic: eos.duplicates)
+streams-2  |       <-- KSTREAM-MAPVALUES-0000000003
+streams-2  |     Sink: KSTREAM-SINK-0000000007 (topic: eos.ledger)
+streams-2  |       <-- KSTREAM-FLATMAP-0000000006
+streams-2  |     Sink: account-balances-repartition-sink (topic: account-balances-repartition)
+streams-2  |       <-- account-balances-repartition-filter
+streams-2  | 
+streams-2  |   Sub-topology: 1
+streams-1  |       <-- KSTREAM-SOURCE-0000000000
+streams-1  |     Processor: KSTREAM-FILTER-0000000005 (stores: [])
+streams-1  |       --> KSTREAM-FLATMAP-0000000006
+streams-2  |     Source: account-balances-repartition-source (topics: [account-balances-repartition])
+streams-2  |       --> KSTREAM-AGGREGATE-0000000008
+streams-2  |     Processor: KSTREAM-AGGREGATE-0000000008 (stores: [account-balances])
+streams-2  |       --> KTABLE-TOSTREAM-0000000012
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-FLATMAP-0000000006 (stores: [])
+streams-1  |       --> account-balances-repartition-filter, KSTREAM-SINK-0000000007
+streams-1  |       <-- KSTREAM-FILTER-0000000005
+streams-2  |       <-- account-balances-repartition-source
+streams-2  |     Processor: KTABLE-TOSTREAM-0000000012 (stores: [])
+streams-2  |       --> KSTREAM-MAPVALUES-0000000013
+streams-2  |       <-- KSTREAM-AGGREGATE-0000000008
+streams-2  |     Processor: KSTREAM-MAPVALUES-0000000013 (stores: [])
+streams-2  |       --> KSTREAM-SINK-0000000014
+streams-2  |       <-- KTABLE-TOSTREAM-0000000012
+streams-2  |     Sink: KSTREAM-SINK-0000000014 (topic: eos.balances)
+streams-2  |       <-- KSTREAM-MAPVALUES-0000000013
+streams-2  | 
+streams-2  | 
+streams-2  | Состояние приложения: CREATED -> REBALANCING
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-2: оффсеты 0..0
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-2 завершено: 0 записей
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-0: оффсеты 0..0
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0: оффсеты 0..0
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4: оффсеты 0..0
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-4: оффсеты 0..0
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2: оффсеты 0..0
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-0 завершено: 0 записей
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0 завершено: 0 записей
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-4 завершено: 0 записей
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2 завершено: 0 записей
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4 завершено: 0 записей
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-2  | Состояние приложения: RUNNING -> REBALANCING
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4: оффсеты 0..365
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4 завершено: 324 записей
+streams-1  |     Processor: KSTREAM-FILTER-0000000002 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000003
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-0: оффсеты 0..431
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-4: оффсеты 0..366
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0: оффсеты 0..408
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000003 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000004
+streams-1  |       <-- KSTREAM-FILTER-0000000002
+streams-1  |     Processor: account-balances-repartition-filter (stores: [])
+streams-1  |       --> account-balances-repartition-sink
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: KSTREAM-SINK-0000000004 (topic: eos.duplicates)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000003
+streams-1  |     Sink: KSTREAM-SINK-0000000007 (topic: eos.ledger)
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: account-balances-repartition-sink (topic: account-balances-repartition)
+streams-1  |       <-- account-balances-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: account-balances-repartition-source (topics: [account-balances-repartition])
+streams-1  |       --> KSTREAM-AGGREGATE-0000000008
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-2: оффсеты 0..345
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2: оффсеты 0..396
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-0 завершено: 399 записей
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-2 завершено: 313 записей
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0 завершено: 367 записей
+streams-2  | Восстановление account-balances из transfers-eos-account-balances-changelog-4 завершено: 335 записей
+streams-2  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2 завершено: 352 записей
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-2  | Состояние приложения: RUNNING -> REBALANCING
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  |     Processor: KSTREAM-AGGREGATE-0000000008 (stores: [account-balances])
+streams-1  |       --> KTABLE-TOSTREAM-0000000012
+streams-1  |       <-- account-balances-repartition-source
+streams-1  |     Processor: KTABLE-TOSTREAM-0000000012 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000013
+streams-1  |       <-- KSTREAM-AGGREGATE-0000000008
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000013 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000014
+streams-1  |       <-- KTABLE-TOSTREAM-0000000012
+streams-1  |     Sink: KSTREAM-SINK-0000000014 (topic: eos.balances)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000013
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-3: оффсеты 0..0
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-3 завершено: 0 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-1: оффсеты 0..0
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1: оффсеты 0..0
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3: оффсеты 0..0
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5: оффсеты 0..0
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-5: оффсеты 0..0
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1 завершено: 0 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-1 завершено: 0 записей
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3 завершено: 0 записей
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5 завершено: 0 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-5 завершено: 0 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Топология:
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  |       --> KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-PROCESSOR-0000000001 (stores: [seen-transfers])
+streams-1  |       --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000002
+streams-1  |       <-- KSTREAM-SOURCE-0000000000
+streams-1  |     Processor: KSTREAM-FILTER-0000000005 (stores: [])
+streams-1  |       --> KSTREAM-FLATMAP-0000000006
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-FLATMAP-0000000006 (stores: [])
+streams-1  |       --> account-balances-repartition-filter, KSTREAM-SINK-0000000007
+streams-1  |       <-- KSTREAM-FILTER-0000000005
+streams-1  |     Processor: KSTREAM-FILTER-0000000002 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000003
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000003 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000004
+streams-1  |       <-- KSTREAM-FILTER-0000000002
+streams-1  |     Processor: account-balances-repartition-filter (stores: [])
+streams-1  |       --> account-balances-repartition-sink
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: KSTREAM-SINK-0000000004 (topic: eos.duplicates)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000003
+streams-1  |     Sink: KSTREAM-SINK-0000000007 (topic: eos.ledger)
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: account-balances-repartition-sink (topic: account-balances-repartition)
+streams-1  |       <-- account-balances-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: account-balances-repartition-source (topics: [account-balances-repartition])
+streams-1  |       --> KSTREAM-AGGREGATE-0000000008
+streams-1  |     Processor: KSTREAM-AGGREGATE-0000000008 (stores: [account-balances])
+streams-1  |       --> KTABLE-TOSTREAM-0000000012
+streams-1  |       <-- account-balances-repartition-source
+streams-1  |     Processor: KTABLE-TOSTREAM-0000000012 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000013
+streams-1  |       <-- KSTREAM-AGGREGATE-0000000008
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000013 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000014
+streams-1  |       <-- KTABLE-TOSTREAM-0000000012
+streams-1  |     Sink: KSTREAM-SINK-0000000014 (topic: eos.balances)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000013
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Топология:
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  |       --> KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-PROCESSOR-0000000001 (stores: [seen-transfers])
+streams-1  |       --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000002
+streams-1  |       <-- KSTREAM-SOURCE-0000000000
+streams-1  |     Processor: KSTREAM-FILTER-0000000005 (stores: [])
+streams-1  |       --> KSTREAM-FLATMAP-0000000006
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-FLATMAP-0000000006 (stores: [])
+streams-1  |       --> account-balances-repartition-filter, KSTREAM-SINK-0000000007
+streams-1  |       <-- KSTREAM-FILTER-0000000005
+streams-1  |     Processor: KSTREAM-FILTER-0000000002 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000003
+streams-1  |       <-- KSTREAM-PROCESSOR-0000000001
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000003 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000004
+streams-1  |       <-- KSTREAM-FILTER-0000000002
+streams-1  |     Processor: account-balances-repartition-filter (stores: [])
+streams-1  |       --> account-balances-repartition-sink
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: KSTREAM-SINK-0000000004 (topic: eos.duplicates)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000003
+streams-1  |     Sink: KSTREAM-SINK-0000000007 (topic: eos.ledger)
+streams-1  |       <-- KSTREAM-FLATMAP-0000000006
+streams-1  |     Sink: account-balances-repartition-sink (topic: account-balances-repartition)
+streams-1  |       <-- account-balances-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: account-balances-repartition-source (topics: [account-balances-repartition])
+streams-1  |       --> KSTREAM-AGGREGATE-0000000008
+streams-1  |     Processor: KSTREAM-AGGREGATE-0000000008 (stores: [account-balances])
+streams-1  |       --> KTABLE-TOSTREAM-0000000012
+streams-1  |       <-- account-balances-repartition-source
+streams-1  |     Processor: KTABLE-TOSTREAM-0000000012 (stores: [])
+streams-1  |       --> KSTREAM-MAPVALUES-0000000013
+streams-1  |       <-- KSTREAM-AGGREGATE-0000000008
+streams-1  |     Processor: KSTREAM-MAPVALUES-0000000013 (stores: [])
+streams-1  |       --> KSTREAM-SINK-0000000014
+streams-1  |       <-- KTABLE-TOSTREAM-0000000012
+streams-1  |     Sink: KSTREAM-SINK-0000000014 (topic: eos.balances)
+streams-1  |       <-- KSTREAM-MAPVALUES-0000000013
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5: оффсеты 0..211
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5 завершено: 173 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-3: оффсеты 0..218
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-3 завершено: 198 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Состояние приложения: RUNNING -> REBALANCING
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1: оффсеты 0..230
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1 завершено: 194 записей
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3: оффсеты 0..207
+streams-1  | Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3 завершено: 162 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-5: оффсеты 0..229
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-1: оффсеты 0..339
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-1 завершено: 319 записей
+streams-1  | Восстановление account-balances из transfers-eos-account-balances-changelog-5 завершено: 209 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Состояние приложения: RUNNING -> REBALANCING
+streams-1  | Состояние приложения: REBALANCING -> RUNNING

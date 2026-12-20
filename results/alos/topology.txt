@@ -1,0 +1,43 @@
+Topologies:
+   Sub-topology: 0
+    Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+      --> KSTREAM-PROCESSOR-0000000001
+    Processor: KSTREAM-PROCESSOR-0000000001 (stores: [seen-transfers])
+      --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000002
+      <-- KSTREAM-SOURCE-0000000000
+    Processor: KSTREAM-FILTER-0000000005 (stores: [])
+      --> KSTREAM-FLATMAP-0000000006
+      <-- KSTREAM-PROCESSOR-0000000001
+    Processor: KSTREAM-FLATMAP-0000000006 (stores: [])
+      --> account-balances-repartition-filter, KSTREAM-SINK-0000000007
+      <-- KSTREAM-FILTER-0000000005
+    Processor: KSTREAM-FILTER-0000000002 (stores: [])
+      --> KSTREAM-MAPVALUES-0000000003
+      <-- KSTREAM-PROCESSOR-0000000001
+    Processor: KSTREAM-MAPVALUES-0000000003 (stores: [])
+      --> KSTREAM-SINK-0000000004
+      <-- KSTREAM-FILTER-0000000002
+    Processor: account-balances-repartition-filter (stores: [])
+      --> account-balances-repartition-sink
+      <-- KSTREAM-FLATMAP-0000000006
+    Sink: KSTREAM-SINK-0000000004 (topic: alos.duplicates)
+      <-- KSTREAM-MAPVALUES-0000000003
+    Sink: KSTREAM-SINK-0000000007 (topic: alos.ledger)
+      <-- KSTREAM-FLATMAP-0000000006
+    Sink: account-balances-repartition-sink (topic: account-balances-repartition)
+      <-- account-balances-repartition-filter
+
+  Sub-topology: 1
+    Source: account-balances-repartition-source (topics: [account-balances-repartition])
+      --> KSTREAM-AGGREGATE-0000000008
+    Processor: KSTREAM-AGGREGATE-0000000008 (stores: [account-balances])
+      --> KTABLE-TOSTREAM-0000000012
+      <-- account-balances-repartition-source
+    Processor: KTABLE-TOSTREAM-0000000012 (stores: [])
+      --> KSTREAM-MAPVALUES-0000000013
+      <-- KSTREAM-AGGREGATE-0000000008
+    Processor: KSTREAM-MAPVALUES-0000000013 (stores: [])
+      --> KSTREAM-SINK-0000000014
+      <-- KTABLE-TOSTREAM-0000000012
+    Sink: KSTREAM-SINK-0000000014 (topic: alos.balances)
+      <-- KSTREAM-MAPVALUES-0000000013

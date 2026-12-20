@@ -1,0 +1,9 @@
+ Container hw-transfers-kafka-2-1 Running 
+ Container hw-transfers-kafka-3-1 Running 
+ Container hw-transfers-kafka-1-1 Running 
+ Container hw-transfers-controller-1 Running 
+ Container hw-transfers-tools-run-02eabefcb1c0 Creating 
+ Container hw-transfers-tools-run-02eabefcb1c0 Created 
+Topic: transfers-eos-seen-transfers-changelog	TopicId: lveMVqh-Qfeojm7S2LwU0w	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+Topic: transfers-eos-account-balances-changelog	TopicId: BXs431tFTpeDNCx8SFipAQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+Topic: transfers-eos-account-balances-repartition	TopicId: ab06Q6RESN6b-YJhfxLKKw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,segment.bytes=52428800,retention.ms=-1,message.timestamp.type=CreateTime
